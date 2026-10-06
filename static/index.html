@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rtler</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237c9cff'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>ر</text></svg>">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  try { document.documentElement.dataset.theme = localStorage.getItem('rtler.theme') || 'dark'; }
+  catch (e) { document.documentElement.dataset.theme = 'dark'; }
+</script>
+<link rel="stylesheet" href="vendor/hljs-dark.css" id="hljs-dark">
+<link rel="stylesheet" href="vendor/hljs-light.css" id="hljs-light">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <button class="icon-btn add-tab" id="addTab" title="تب جدید (Alt+T)">+</button>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="searchBtn" title="جستجو در همه تب‌ها (Ctrl+K)">🔍</button>
+  <button class="icon-btn toggle" id="clipBtn" title="دریافت خودکار از کلیپ‌بورد: وقتی به این پنجره برمی‌گردی، متن کپی‌شده خودش اضافه میشه">📥</button>
+  <button class="icon-btn" id="settingsBtn" title="تنظیمات">⚙</button>
+  <button class="icon-btn" id="themeBtn" title="تغییر تم (Alt+L)"></button>
+  <button class="icon-btn" id="helpBtn" title="راهنما و میانبرها (Alt+/)">?</button>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="seg" data-key="format" title="فرمت نمایش (Alt+M)">
+    <button data-val="md">Markdown</button>
+    <button data-val="text">متن ساده</button>
+  </div>
+  <div class="seg" data-key="dir" title="جهت متن (Alt+R)">
+    <button data-val="smart" title="هر پاراگراف جداگانه تشخیص داده می‌شود">هوشمند</button>
+    <button data-val="rtl">راست‌چین</button>
+    <button data-val="ltr">چپ‌چین</button>
+  </div>
+  <div class="seg" data-key="view" title="حالت نمایش (Alt+V)">
+    <button data-val="edit">ویرایش</button>
+    <button data-val="split">دوتایی</button>
+    <button data-val="preview">نمایش</button>
+  </div>
+  <button class="btn toggle" id="syncBtn" title="همگام‌سازی اسکرول ادیتور و نمایش (در حالت دوتایی)">⇅ همگام</button>
+  <div class="group">
+    <button class="btn" dir="ltr" id="fontDown" title="کوچک‌تر کردن فونت">A−</button>
+    <button class="btn" dir="ltr" id="fontUp" title="بزرگ‌تر کردن فونت">A+</button>
+  </div>
+  <div class="group">
+    <button class="btn" id="pasteBtn" title="جایگزینی محتوا با کلیپ‌بورد">📋 پیست</button>
+    <button class="btn" id="copyBtn" title="کپی متن خام">کپی</button>
+    <button class="btn" id="cleanBtn" title="حذف کدهای رنگی ترمینال، کادرها، تورفتگی مشترک و فاصله‌های اضافه">🧹 تمیزکاری</button>
+    <button class="btn" id="unwrapBtn" title="چسباندن خط‌هایی که ترمینال وسط جمله شکسته">↩ چسباندن خطوط</button>
+    <button class="btn" id="moreBtn" title="کارهای بیشتر">⋯</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<main class="workspace" id="workspace">
+  <section class="pane editor-pane">
+    <textarea id="editor" spellcheck="false" placeholder="متن رو اینجا پیست کن… / Paste your text here…"></textarea>
+  </section>
+  <div class="divider" id="divider" title="کشیدن برای تغییر اندازه، دابل‌کلیک برای نصف کردن"></div>
+  <section class="pane preview-pane" id="previewPane">
+    <article class="preview" id="preview"></article>
+  </section>
+</main>
+
+<div class="drop-hint" id="dropHint">فایل رو رها کن تا در تب جدید باز بشه</div>
+<div class="menu" id="menu" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<dialog id="palette" class="palette">
+  <input id="paletteInput" type="text" placeholder="جستجو در عنوان و متن همه تب‌ها…" autocomplete="off" dir="auto">
+  <div id="paletteList" class="palette-list"></div>
+  <div class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> انتخاب · <kbd>Enter</kbd> باز کردن · <kbd>Esc</kbd> بستن</div>
+</dialog>
+
+<dialog id="history" class="history">
+  <h2>تاریخچه نسخه‌ها</h2>
+  <div class="history-body">
+    <div id="historyList" class="history-list"></div>
+    <pre id="historyView" class="history-view" dir="auto"></pre>
+  </div>
+  <div class="dialog-actions">
+    <button class="btn primary" id="historyRestore" disabled>بازگردانی این نسخه</button>
+    <button class="btn" id="historyCopy" disabled>کپی</button>
+    <div class="spacer"></div>
+    <form method="dialog"><button class="btn">بستن</button></form>
+  </div>
+</dialog>
+
+<dialog id="settings" class="settings">
+  <h2>تنظیمات</h2>
+  <div class="form">
+    <label>اندازه فونت <span id="fsValue"></span>
+      <input type="range" min="12" max="28" data-pref="fontSize"></label>
+    <label>فونت
+      <select data-pref="font">
+        <option value="vazir">Vazirmatn</option>
+        <option value="noto">Noto Sans Arabic</option>
+        <option value="system">فونت سیستم</option>
+      </select></label>
+    <label>فاصله خطوط
+      <select data-pref="lineHeight">
+        <option value="1.6">فشرده</option>
+        <option value="1.85">معمولی</option>
+        <option value="2.15">باز</option>
+      </select></label>
+    <label>عرض متن در حالت نمایش
+      <select data-pref="width">
+        <option value="720px">باریک</option>
+        <option value="980px">معمولی</option>
+        <option value="1280px">پهن</option>
+        <option value="none">تمام صفحه</option>
+      </select></label>
+    <label>اعداد
+      <select data-pref="digits">
+        <option value="keep">بدون تغییر</option>
+        <option value="fa">همه فارسی (۱۲۳)</option>
+        <option value="en">همه انگلیسی (123)</option>
+      </select></label>
+    <label class="check"><input type="checkbox" data-pref="syncScroll"> همگام‌سازی اسکرول در حالت دوتایی</label>
+    <label class="check"><input type="checkbox" data-pref="autoCapture"> دریافت خودکار از کلیپ‌بورد وقتی به این پنجره برمی‌گردی</label>
+    <label class="check sub"><input type="checkbox" data-pref="captureAll"> حتی متن‌هایی که فارسی ندارن</label>
+  </div>
+  <h3>اتصال به Claude Code</h3>
+  <p class="note">با این دستور، هر جواب Claude Code که فارسی داشته باشه خودش توی rtler نشون داده میشه (برای هر session یه تب):</p>
+  <pre dir="ltr">./rtler.py claude-hook install     # add --all for every reply
+./rtler.py claude-hook uninstall</pre>
+  <div class="dialog-actions"><div class="spacer"></div><form method="dialog"><button class="btn">بستن</button></form></div>
+</dialog>
+
+<dialog id="help">
+  <h2>rtler</h2>
+  <p>نمایش درست متن‌های ترکیبی فارسی و انگلیسی. هر پاراگراف، آیتم لیست، تیتر و سلول جدول جداگانه جهت‌دهی می‌شه؛ کد و فرمول همیشه چپ‌چین می‌مونن.</p>
+  <table class="keys">
+    <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd> بیرون از ادیتور</td><td>پیست در تب خالی، یا باز کردن تب جدید</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>جستجو در همه تب‌ها / رفتن سریع به تب</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>T</kbd></td><td>تب جدید</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>W</kbd></td><td>حذف تب (قابل برگشت)</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>رفتن به تب</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>[</kbd> / <kbd>]</kbd></td><td>تب قبلی / بعدی</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>P</kbd></td><td>سنجاق کردن تب</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>M</kbd></td><td>Markdown ⇄ متن ساده</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>R</kbd></td><td>تغییر جهت</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>V</kbd></td><td>ویرایش / دوتایی / نمایش</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>H</kbd></td><td>تاریخچه نسخه‌ها</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Z</kbd></td><td>حالت تمرکز (فقط متن)</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>L</kbd></td><td>تم روشن / تیره</td></tr>
+    <tr><td>دابل‌کلیک / کلیک راست / کلیک وسط روی تب</td><td>تغییر نام / منو / حذف</td></tr>
+  </table>
+  <p>ارسال مستقیم از ترمینال:</p>
+  <pre dir="ltr">wl-paste | ./rtler.py push
+some-command | ./rtler.py push -t "title" -f md
+./rtler.py push notes.md
+./rtler.py push -k log -a &lt; more.txt    # append to the "log" tab</pre>
+  <div class="dialog-actions"><div class="spacer"></div><form method="dialog"><button class="btn">بستن</button></form></div>
+</dialog>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
