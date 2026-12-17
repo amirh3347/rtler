@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix RTL text in Claude Code &amp; terminals | rtler</title>
+<meta name="description" content="Persian, Arabic or Hebrew text scrambled in Claude Code or your terminal? rtler is a free, open-source viewer that shows mixed RTL/LTR text and Markdown correctly.">
+<link rel="canonical" href="https://amirh3347.github.io/rtler/en/">
+<link rel="alternate" hreflang="fa" href="https://amirh3347.github.io/rtler/">
+<link rel="alternate" hreflang="en" href="https://amirh3347.github.io/rtler/en/">
+<link rel="alternate" hreflang="x-default" href="https://amirh3347.github.io/rtler/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="rtler">
+<meta property="og:title" content="Fix RTL text in Claude Code and terminals">
+<meta property="og:description" content="A free, open-source viewer for mixed RTL/LTR text and Markdown.">
+<meta property="og:url" content="https://amirh3347.github.io/rtler/en/">
+<meta property="og:image" content="https://amirh3347.github.io/rtler/screenshot-dark.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="813">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/rtler/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">rtler</a>
+  <a href="../app/">Online tool</a>
+  <a href="https://github.com/amirh3347/rtler">GitHub</a>
+  <a href="../" lang="fa" hreflang="fa">فارسی</a>
+</header>
+<main>
+  <h1>Fix scrambled RTL text from Claude Code and your terminal</h1>
+  <p class="lead">Many terminals jumble Persian, Arabic and Hebrew when they are mixed with English. rtler shows the same text with the right direction and full Markdown. Free and open source.</p>
+  <div class="cta">
+    <a class="btn primary" href="../app/">Open the online tool</a>
+    <a class="btn" href="#install">Install locally</a>
+  </div>
+  <img src="../screenshot-dark.png" width="1400" height="813" alt="rtler split view: raw mixed Persian and English Markdown beside the correctly aligned RTL preview">
+
+  <h2>See Claude Code replies in RTL</h2>
+  <p>Run rtler locally and install its Claude Code <code>Stop</code> hook. Replies that contain RTL text then appear in the rtler window automatically:</p>
+  <pre><code>./rtler.py claude-hook install</code></pre>
+  <p>You can pipe in anything else too:</p>
+  <pre><code>some-command | ./rtler.py push</code></pre>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Per-block direction:</strong> each paragraph, heading, list item and table cell gets its own direction, based on the share of RTL and LTR words rather than the first letter.</li>
+    <li><strong>Code and math stay LTR,</strong> with syntax highlighting, KaTeX and Mermaid diagrams.</li>
+    <li><strong>Terminal cleanup:</strong> removes ANSI codes and box borders, and re-joins hard-wrapped lines.</li>
+    <li><strong>Private:</strong> the online tool keeps your text in your browser; the local version works offline.</li>
+  </ul>
+
+  <h2 id="install">Install</h2>
+  <p>You only need Python 3.8 or newer:</p>
+  <pre><code>git clone https://github.com/amirh3347/rtler.git
+cd rtler
+./rtler.py</code></pre>
+  <p>The app's interface is in Persian. See the <a href="https://github.com/amirh3347/rtler#readme">README on GitHub</a> for all options.</p>
+</main>
+<footer>rtler is MIT-licensed, by <a href="https://amirh3347.github.io/">Amir Hossein Shahedi</a>. Not affiliated with Anthropic or OpenAI.</footer>
+</body>
+</html>

@@ -3,6 +3,8 @@
 
   const $ = (s) => document.querySelector(s);
   const LS_KEY = 'rtler.state';
+  // rtler.py only serves localhost; anywhere else this is the static online version, with no API.
+  const HAS_SERVER = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
   const RTL_CHAR = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
   const LTR_CHAR = /[A-Za-zÀ-ɏͰ-ϿЀ-ӿ]/;
   const DIRS = ['smart', 'rtl', 'ltr'];
@@ -167,10 +169,12 @@
   // ---------------------------------------------------------------- persistence
   async function load() {
     let server = null, local = null;
-    try {
-      const r = await fetch('api/state', { cache: 'no-store' });
-      if (r.ok) server = await r.json();
-    } catch { serverOk = false; }
+    if (HAS_SERVER) {
+      try {
+        const r = await fetch('api/state', { cache: 'no-store' });
+        if (r.ok) server = await r.json();
+      } catch { serverOk = false; }
+    }
     try { local = JSON.parse(localStorage.getItem(LS_KEY)); } catch { /* ignore */ }
     const pick = [server, local].filter((s) => s && Array.isArray(s.tabs) && s.tabs.length)
       .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))[0];
@@ -185,6 +189,7 @@
   }
 
   async function persistServer(keepalive = false) {
+    if (!HAS_SERVER) return;
     try {
       const r = await fetch('api/state', {
         method: 'PUT', keepalive, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state),
@@ -1330,6 +1335,6 @@
     persistLocal();
     if (active().view !== 'preview') el.editor.focus();
     if (document.hasFocus()) captureClipboard();
-    pollInbox();
+    if (HAS_SERVER) pollInbox();
   });
 })();

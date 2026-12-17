@@ -1,17 +1,19 @@
-# rtler
+# rtler — راست‌چین کردن متن فارسی Claude و ترمینال (RTL)
 
-**A local viewer for mixed RTL/LTR (Persian + English) text and Markdown** — for when your terminal mangles bidirectional output from AI agents and chat tools.
+ابزار رایگان و متن‌باز برای **راست‌چین کردن متن فارسی** و نمایش درست متن‌های ترکیبی فارسی/انگلیسی (RTL/LTR) و Markdown — برای وقتی که ترمینال، جواب Claude Code یا ChatGPT یا هر ابزار دیگه‌ای رو به هم می‌ریزه.
 
-یه نمایشگر ساده و محلی برای متن‌های ترکیبی فارسی/انگلیسی (RTL/LTR) و Markdown — برای وقتی که ترمینال متن رو به هم می‌ریزه.
+**A viewer for mixed RTL/LTR text (Persian, Arabic, Hebrew + English) and Markdown** — for when your terminal mangles bidirectional output from Claude Code and other AI tools.
 
-![rtler — split view, dark theme](docs/screenshot-dark.png)
+**[راست‌چین کردن آنلاین متن، بدون نصب](https://amirh3347.github.io/rtler/app/)** · [وب‌سایت](https://amirh3347.github.io/rtler/) · [English site](https://amirh3347.github.io/rtler/en/)
+
+![راست‌چین کردن متن فارسی و انگلیسی و Markdown در rtler](docs/screenshot-dark.png)
 
 ## English
 
 Terminals render Persian/Arabic mixed with English poorly. rtler gives every paragraph, heading, list item, table cell and line its own direction (based on the share of RTL vs LTR words, not just the first letter), keeps code and math LTR, and renders Markdown properly.
 
 ```bash
-git clone <this repo> && cd rtler
+git clone https://github.com/amirh3347/rtler.git && cd rtler
 ./rtler.py           # starts a local server on 127.0.0.1:8765 and opens your browser
 ./rtler.py --app     # opens as a standalone Chrome/Chromium window
 ./install.sh         # optional: `rtler` command + app-menu entry
@@ -31,9 +33,10 @@ Requirements: Python 3.8+ only (standard library). All front-end libraries are v
 
 ## فارسی
 
-## اجرا
+### اجرا
 
 ```bash
+git clone https://github.com/amirh3347/rtler.git && cd rtler
 ./rtler.py            # سرور رو بالا میاره و مرورگر رو باز می‌کنه
 ./rtler.py --app      # توی یه پنجره مستقل (Chrome) باز میشه، مثل یه اپ جدا
 ./install.sh          # اختیاری: دستور `rtler` و آیکون توی منوی برنامه‌ها
@@ -41,7 +44,7 @@ Requirements: Python 3.8+ only (standard library). All front-end libraries are v
 
 فقط Python 3 لازمه (بدون هیچ وابستگی). همه کتابخونه‌ها (marked، KaTeX، Mermaid، highlight.js) توی `static/vendor` هستن و آفلاین کار می‌کنه. آدرس: `http://127.0.0.1:8765`.
 
-## امکانات
+### امکانات
 
 **نمایش**
 - **جهت هوشمند**: هر پاراگراف، تیتر، آیتم لیست، سلول جدول و خط جداگانه جهت‌دهی میشه — بر اساس نسبت کلمات فارسی به انگلیسی، نه فقط اولین حرف. جهت رو میشه دستی هم راست‌چین/چپ‌چین کرد.
@@ -76,7 +79,7 @@ Requirements: Python 3.8+ only (standard library). All front-end libraries are v
 - خروجی: ذخیره فایل، کپی HTML (برای Google Docs/ایمیل)، **چاپ / PDF**.
 - همه‌چیز توی `data/state.json` ذخیره میشه (و یه نسخه پشتیبان توی مرورگر).
 
-## میانبرها
+### میانبرها
 
 | کلید | کار |
 |---|---|

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راست‌چین کردن متن فارسی در Claude و ترمینال (RTL) | rtler</title>
+<meta name="description" content="متن فارسی Claude Code یا ChatGPT یا ترمینال به هم ریخته؟ rtler ابزار رایگان و متن‌باز راست‌چین (RTL) کردن متن ترکیبی فارسی و انگلیسی و Markdown است؛ آنلاین یا روی سیستم خودت.">
+<link rel="canonical" href="https://amirh3347.github.io/rtler/">
+<link rel="alternate" hreflang="fa" href="https://amirh3347.github.io/rtler/">
+<link rel="alternate" hreflang="en" href="https://amirh3347.github.io/rtler/en/">
+<link rel="alternate" hreflang="x-default" href="https://amirh3347.github.io/rtler/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="rtler">
+<meta property="og:title" content="راست‌چین کردن متن فارسی در Claude و ترمینال (RTL)">
+<meta property="og:description" content="ابزار رایگان و متن‌باز برای نمایش درست متن ترکیبی فارسی و انگلیسی و Markdown.">
+<meta property="og:url" content="https://amirh3347.github.io/rtler/">
+<meta property="og:image" content="https://amirh3347.github.io/rtler/screenshot-dark.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="813">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/rtler/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "rtler",
+  "alternateName": "ابزار راست‌چین کردن متن فارسی (RTL)",
+  "description": "ابزار رایگان و متن‌باز برای راست‌چین کردن و نمایش درست متن ترکیبی فارسی و انگلیسی و Markdown.",
+  "url": "https://amirh3347.github.io/rtler/",
+  "image": "https://amirh3347.github.io/rtler/screenshot-dark.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Linux, Web",
+  "inLanguage": "fa",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": "https://github.com/amirh3347/rtler",
+  "author": { "@type": "Person", "name": "Amir Hossein Shahedi", "url": "https://amirh3347.github.io/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">rtler</a>
+  <a href="app/">ابزار آنلاین</a>
+  <a href="https://github.com/amirh3347/rtler">گیت‌هاب</a>
+  <a href="en/" lang="en" hreflang="en">English</a>
+</header>
+<main>
+  <h1>راست‌چین کردن متن فارسی Claude و ChatGPT و ترمینال</h1>
+  <p class="lead">وقتی فارسی و انگلیسی قاطی می‌شوند، ترمینال ترتیب کلمه‌ها را به هم می‌ریزد. rtler همان متن را با جهت درست (RTL/LTR) و Markdown کامل نشان می‌دهد. رایگان و متن‌باز است.</p>
+  <div class="cta">
+    <a class="btn primary" href="app/">راست‌چین کردن آنلاین متن</a>
+    <a class="btn" href="#install">نصب روی سیستم</a>
+  </div>
+  <img src="screenshot-dark.png" width="1400" height="813" alt="متن فارسی و انگلیسی راست‌چین‌شده در rtler؛ متن خام Markdown در سمت چپ و نمایش درست آن در سمت راست">
+
+  <h2>راست‌چین کردن آنلاین، بدون نصب</h2>
+  <ol>
+    <li>متن را از Claude یا ChatGPT یا ترمینال یا هر جای دیگر کپی کن.</li>
+    <li><a href="app/">نسخهٔ آنلاین rtler</a> را باز کن و متن را پیست کن.</li>
+    <li>اگر متن از ترمینال آمده، «تمیزکاری» و «چسباندن خطوط» کادرها و خط‌های شکسته را درست می‌کنند.</li>
+  </ol>
+  <p>متنت به هیچ سروری فرستاده نمی‌شود و فقط در مرورگر خودت ذخیره می‌شود.</p>
+
+  <h2>راست‌چین کردن جواب‌های Claude Code</h2>
+  <p>اگر rtler را روی سیستم خودت اجرا کنی، با یک دستور به Claude Code وصل می‌شود. از آن به بعد هر جواب فارسی Claude خودکار در پنجرهٔ rtler، راست‌چین و خوانا ظاهر می‌شود:</p>
+  <pre><code>./rtler.py claude-hook install</code></pre>
+  <p>خروجی هر دستور دیگری را هم می‌شود فرستاد:</p>
+  <pre><code>some-command | ./rtler.py push</code></pre>
+
+  <h2>چه فرقی با راست‌چین کردن معمولی دارد؟</h2>
+  <ul>
+    <li><strong>تشخیص هوشمند جهت:</strong> هر پاراگراف، تیتر، آیتم لیست و سلول جدول جداگانه راست‌چین یا چپ‌چین می‌شود؛ بر اساس نسبت کلمه‌های فارسی به انگلیسی، نه فقط حرف اول.</li>
+    <li><strong>کد و فرمول چپ‌چین می‌مانند:</strong> کد رنگ‌بندی می‌شود و فرمول ریاضی (KaTeX) و نمودار Mermaid هم پشتیبانی می‌شوند.</li>
+    <li><strong>فارسی، عربی و عبری:</strong> همهٔ این خط‌ها راست‌به‌چپ تشخیص داده می‌شوند.</li>
+    <li><strong>خروجی:</strong> کپی HTML برای Google Docs و ایمیل، ذخیرهٔ فایل، و چاپ یا PDF.</li>
+    <li><strong>آفلاین:</strong> نسخهٔ محلی بدون اینترنت هم کار می‌کند.</li>
+  </ul>
+
+  <h2 id="install">نصب</h2>
+  <p>فقط Python 3.8 یا بالاتر لازم است:</p>
+  <pre><code>git clone https://github.com/amirh3347/rtler.git
+cd rtler
+./rtler.py</code></pre>
+  <p>راهنمای کامل در <a href="https://github.com/amirh3347/rtler#readme">صفحهٔ گیت‌هاب rtler</a> است.</p>
+
+  <h2>سؤال‌های پرتکرار</h2>
+  <h3>چرا متن فارسی در ترمینال به هم می‌ریزد؟</h3>
+  <p>خیلی از ترمینال‌ها متن دوجهته (Bidi) را کامل پشتیبانی نمی‌کنند. در نتیجه وقتی کلمهٔ انگلیسی، کد یا عدد وسط جملهٔ فارسی می‌آید، ترتیب نمایش عوض می‌شود. خود متن سالم است و فقط نمایشش خراب است.</p>
+  <h3>آیا rtler ظاهر سایت Claude یا ChatGPT را تغییر می‌دهد؟</h3>
+  <p>نه. rtler افزونهٔ مرورگر نیست؛ متن را در پنجرهٔ خودش راست‌چین نشان می‌دهد. برای همین با هر چت، ابزار و ترمینالی کار می‌کند.</p>
+  <h3>راست‌چین و راست‌به‌چپ (RTL) چه فرقی دارند؟</h3>
+  <p>راست‌چین یعنی متن به لبهٔ راست بچسبد. راست‌به‌چپ یا RTL یعنی ترتیب کلمه‌ها و علامت‌ها هم از راست شروع شود. متن فارسی به هر دو نیاز دارد و rtler هر دو را انجام می‌دهد.</p>
+</main>
+<footer>rtler متن‌باز است (MIT) و ساختهٔ <a href="https://amirh3347.github.io/">Amir Hossein Shahedi</a>. این پروژه وابسته به Anthropic یا OpenAI نیست.</footer>
+</body>
+</html>
